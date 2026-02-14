@@ -14,6 +14,7 @@ app = FastAPI(title="Toll Management Application")
 def vehicle_entry(request: EntryRequest):
 
     active_pass = PassService.get_active_pass(request.vehicle_number, request.toll_id)
+    print("active_pass",active_pass)
 
     if active_pass:
         PassService.use_pass(active_pass)
@@ -23,9 +24,10 @@ def vehicle_entry(request: EntryRequest):
             "pass_details": active_pass,
         }
 
-    pricing = PricingService.get_pricing(request.toll_id, request.vehicle_type)
 
-    return {"message": "No active pass found.", "available_passes": pricing}
+    # pricing = PricingService.get_pricing(request.toll_id, request.vehicle_type)
+
+    return {"message": "No active pass found.", "available_passes": None}
 
 
 @app.post("/vehicle/purchase")

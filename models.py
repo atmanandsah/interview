@@ -31,7 +31,7 @@ class Pass(BaseModel):
         now = datetime.utcnow()
 
         if pass_type == PassType.SINGLE:
-            valid_until = now
+            valid_until = now + timedelta(hours=1)
             remaining_uses = 1
         elif pass_type == PassType.RETURN:
             valid_until = now + timedelta(hours=24)

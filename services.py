@@ -38,7 +38,16 @@ class PricingService:
 
     @staticmethod
     def get_pricing(toll_id, vehicle_type):
-        return toll_pricing[toll_id][vehicle_type]
+
+        if toll_id not in tolls_store:
+            raise ValueError("Toll not found")
+
+        toll = tolls_store[toll_id]
+
+        if vehicle_type not in toll.pricing:
+            raise ValueError("Vehicle type pricing not configured")
+
+        return toll.pricing[vehicle_type]
 
 
 class TollService:
